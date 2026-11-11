@@ -1,0 +1,6 @@
+# Parameters owned by the perception section. Loaded by vehicle_bringup's pipeline.launch.py.
+/sensor_fusion:
+  ros__parameters:
+    max_image_age_seconds: 0.05
+    max_detection_range_m: 25.0
+    min_color_confidence: 0.5

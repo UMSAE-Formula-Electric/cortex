@@ -1,0 +1,10 @@
+# Parameters owned by the planning section. Loaded by vehicle_bringup's pipeline.launch.py.
+/global_path:
+  ros__parameters:
+    closure_distance_m: 2.0
+    min_lap_length_m: 50.0
+
+/local_path:
+  ros__parameters:
+    lookahead_distance_m: 10.0
+    path_point_spacing_m: 0.5

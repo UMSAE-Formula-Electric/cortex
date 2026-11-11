@@ -1,0 +1,101 @@
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-exception-escape,
+  clang-analyzer-*,
+  cppcoreguidelines-init-variables,
+  cppcoreguidelines-pro-type-cstyle-cast,
+  cppcoreguidelines-slicing,
+  cppcoreguidelines-virtual-class-destructor,
+  google-readability-casting,
+  llvm-namespace-comment,
+  -misc-include-cleaner,
+  misc-redundant-expression,
+  misc-unused-using-decls,
+  modernize-concat-nested-namespaces,
+  modernize-deprecated-headers,
+  modernize-loop-convert,
+  modernize-use-bool-literals,
+  modernize-use-equals-default,
+  modernize-use-equals-delete,
+  modernize-use-nullptr,
+  modernize-use-override,
+  modernize-use-using,
+  modernize-redundant-void-arg,
+  performance-*,
+  -performance-enum-size,
+  readability-container-size-empty,
+  readability-delete-null-pointer,
+  readability-duplicate-include,
+  readability-else-after-return,
+  readability-identifier-naming,
+  readability-inconsistent-declaration-parameter-name,
+  readability-make-member-function-const,
+  readability-misplaced-array-index,
+  readability-qualified-auto,
+  readability-redundant-access-specifiers,
+  readability-redundant-control-flow,
+  readability-redundant-declaration,
+  readability-redundant-function-ptr-dereference,
+  readability-redundant-member-init,
+  readability-redundant-preprocessor,
+  readability-redundant-smartptr-get,
+  readability-redundant-string-cstr,
+  readability-static-accessed-through-instance,
+  readability-string-compare,
+  readability-uniqueptr-delete-release,
+
+WarningsAsErrors: ''
+
+# Only report diagnostics for project headers, not system or ROS 2 SDK headers.
+# In the colcon workspace, source headers live under src/<package>/include/.
+HeaderFilterRegex: '.*/src/.*\.hpp$'
+
+# Use the repo-root .clang-format for any automated fix formatting.
+FormatStyle: file
+
+CheckOptions:
+  # --- Types ---
+  readability-identifier-naming.ClassCase:                  CamelCase
+  readability-identifier-naming.StructCase:                 CamelCase
+  readability-identifier-naming.EnumCase:                   CamelCase
+  readability-identifier-naming.TypeTemplateParameterCase:  CamelCase
+
+  # --- Functions / methods ---
+  readability-identifier-naming.FunctionCase:               lower_case
+  readability-identifier-naming.MethodCase:                 lower_case
+
+  # --- Variables ---
+  readability-identifier-naming.VariableCase:               lower_case
+  readability-identifier-naming.ParameterCase:              lower_case
+  readability-identifier-naming.LocalVariableCase:          lower_case
+
+  # --- Member variables ---
+  readability-identifier-naming.MemberCase:                 lower_case
+  readability-identifier-naming.PrivateMemberSuffix:        '_'
+  readability-identifier-naming.ProtectedMemberSuffix:      '_'
+
+  # --- Constants (kUpperCamelCase) ---
+  readability-identifier-naming.GlobalConstantCase:         CamelCase
+  readability-identifier-naming.GlobalConstantPrefix:       'k'
+  readability-identifier-naming.StaticConstantCase:         CamelCase
+  readability-identifier-naming.StaticConstantPrefix:       'k'
+  readability-identifier-naming.ConstexprVariableCase:      CamelCase
+  readability-identifier-naming.ConstexprVariablePrefix:    'k'
+  readability-identifier-naming.LocalConstantCase:      CamelCase
+  readability-identifier-naming.LocalConstantPrefix:    'k'
+
+  # --- Namespaces ---
+  readability-identifier-naming.NamespaceCase:              lower_case
+  llvm-namespace-comment.ShortNamespaceLines:               50
+
+  # --- Macros ---
+  readability-identifier-naming.MacroDefinitionCase:        UPPER_CASE
+
+  # -------------------------------------------------------------------------
+  # Miscellaneous check options
+  # -------------------------------------------------------------------------
+  readability-else-after-return.WarnOnUnfixable:              false
+  modernize-loop-convert.MinConfidence:                       reasonable
+  performance-move-const-arg.CheckTriviallyCopyableMove:      false

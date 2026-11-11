@@ -1,0 +1,9 @@
+# Parameters owned by the mapping section. Loaded by vehicle_bringup's pipeline.launch.py.
+/initial_pose_guess:
+  ros__parameters:
+    wheel_radius_m: 0.2
+
+/slam:
+  ros__parameters:
+    local_map_range_m: 15.0
+    association_distance_m: 0.5
