@@ -18,7 +18,8 @@ std::shared_ptr<rclcpp::Node> InitialPoseGuessNode::get_node()
   return implementation_->get_node();
 }
 
-rclcpp::node_interfaces::NodeBaseInterface::SharedPtr InitialPoseGuessNode::get_node_base_interface()
+rclcpp::node_interfaces::NodeBaseInterface::SharedPtr
+InitialPoseGuessNode::get_node_base_interface()
 {
   return implementation_->get_node()->get_node_base_interface();
 }

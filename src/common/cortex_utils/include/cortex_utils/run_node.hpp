@@ -1,5 +1,5 @@
-#ifndef CORTEX_UTILS__RUN_NODE_HPP_
-#define CORTEX_UTILS__RUN_NODE_HPP_
+#ifndef CORTEX_UTILS_RUN_NODE_HPP
+#define CORTEX_UTILS_RUN_NODE_HPP
 
 #include "rclcpp/rclcpp.hpp"
 
@@ -27,4 +27,4 @@ int run_node(int argc, char * argv[])
 }
 }  // namespace cortex_utils
 
-#endif  // CORTEX_UTILS__RUN_NODE_HPP_
+#endif  // CORTEX_UTILS_RUN_NODE_HPP

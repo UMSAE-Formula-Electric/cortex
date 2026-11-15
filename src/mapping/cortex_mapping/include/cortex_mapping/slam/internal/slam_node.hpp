@@ -1,5 +1,5 @@
-#ifndef CORTEX_MAPPING__SLAM__INTERNAL__SLAM_NODE_HPP_
-#define CORTEX_MAPPING__SLAM__INTERNAL__SLAM_NODE_HPP_
+#ifndef CORTEX_MAPPING_SLAM_INTERNAL_SLAM_NODE_HPP
+#define CORTEX_MAPPING_SLAM_INTERNAL_SLAM_NODE_HPP
 
 #include <cmath>
 #include <memory>
@@ -50,12 +50,12 @@ public:
       *node_, cortex_utils::topics::kSlamState, cortex_utils::qos::latest())},
     cones_subscription_{container.template create_subscription<cortex_interfaces::msg::ConeArray>(
       *node_, cortex_utils::topics::kPerceptionCones, cortex_utils::qos::latest(),
-      [this](std::shared_ptr<const cortex_interfaces::msg::ConeArray> observed_cones) {
+      [this](const std::shared_ptr<const cortex_interfaces::msg::ConeArray> & observed_cones) {
         on_observed_cones(*observed_cones);
       })},
     path_finished_subscription_{container.template create_subscription<std_msgs::msg::Bool>(
       *node_, cortex_utils::topics::kPathFinished, cortex_utils::qos::latest(),
-      [this](std::shared_ptr<const std_msgs::msg::Bool> path_finished) {
+      [this](const std::shared_ptr<const std_msgs::msg::Bool> & path_finished) {
         on_path_finished(path_finished->data);
       })}
   {
@@ -144,4 +144,4 @@ private:
 
 }  // namespace cortex_mapping::slam::internal
 
-#endif  // CORTEX_MAPPING__SLAM__INTERNAL__SLAM_NODE_HPP_
+#endif  // CORTEX_MAPPING_SLAM_INTERNAL_SLAM_NODE_HPP

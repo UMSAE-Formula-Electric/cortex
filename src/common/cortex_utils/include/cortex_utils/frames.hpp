@@ -1,5 +1,5 @@
-#ifndef CORTEX_UTILS__FRAMES_HPP_
-#define CORTEX_UTILS__FRAMES_HPP_
+#ifndef CORTEX_UTILS_FRAMES_HPP
+#define CORTEX_UTILS_FRAMES_HPP
 
 /**
  * @file
@@ -15,4 +15,4 @@ inline constexpr char kBaseLink[] = "base_link";  // rigidly attached to the car
 inline constexpr char kImu[] = "imu_link";
 }  // namespace cortex_utils::frames
 
-#endif  // CORTEX_UTILS__FRAMES_HPP_
+#endif  // CORTEX_UTILS_FRAMES_HPP

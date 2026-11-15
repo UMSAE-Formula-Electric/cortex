@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>vehicle_bringup</name>
+  <version>0.1.0</version>
+  <description>Starts the driverless stack: the cortex_pipeline executable that runs every node in one process, and the launch files around it.</description>
+  <maintainer email="todo@todo.invalid">UMSAE Driverless</maintainer>
+  <license>TODO: License declaration</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>cortex_control</depend>
+  <depend>cortex_lucid_camera</depend>
+  <depend>cortex_mapping</depend>
+  <depend>cortex_mcu_interface</depend>
+  <depend>cortex_perception</depend>
+  <depend>cortex_planning</depend>
+  <depend>cortex_rslidar</depend>
+  <depend>cortex_utils</depend>
+  <depend>rclcpp</depend>
+
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>launch_xml</exec_depend>
+  <exec_depend>ros2_socketcan</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

@@ -1,5 +1,5 @@
-#ifndef CORTEX_MAPPING__SLAM__SLAM_NODE_HPP_
-#define CORTEX_MAPPING__SLAM__SLAM_NODE_HPP_
+#ifndef CORTEX_MAPPING_SLAM_SLAM_NODE_HPP
+#define CORTEX_MAPPING_SLAM_SLAM_NODE_HPP
 
 #include <memory>
 
@@ -35,4 +35,4 @@ private:
 
 }  // namespace cortex_mapping::slam
 
-#endif  // CORTEX_MAPPING__SLAM__SLAM_NODE_HPP_
+#endif  // CORTEX_MAPPING_SLAM_SLAM_NODE_HPP

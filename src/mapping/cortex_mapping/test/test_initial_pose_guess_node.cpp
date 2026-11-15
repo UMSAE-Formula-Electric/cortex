@@ -34,14 +34,13 @@ TEST_F(InitialPoseGuessNodeTest, TwistComesFromWheelSpeedsAndImuYawRate)
   wheel_speeds.front_right = 40.0F;
   wheel_speeds.rear_left = 40.0F;
   wheel_speeds.rear_right = 40.0F;
-  container_
-    .subscription<cortex_interfaces::msg::WheelSpeeds>(cortex_utils::topics::kOdometryWss)
+  container_.subscription<cortex_interfaces::msg::WheelSpeeds>(cortex_utils::topics::kOdometryWss)
     ->deliver(wheel_speeds);
 
-  const auto pose_guess_publisher =
+  auto pose_guess_publisher =
     container_.publisher<nav_msgs::msg::Odometry>(cortex_utils::topics::kSlamPoseGuess);
   ASSERT_EQ(pose_guess_publisher->message_count(), 1u);
-  const auto pose_guess = pose_guess_publisher->last_message();
+  auto pose_guess = pose_guess_publisher->last_message();
   EXPECT_EQ(pose_guess->header.stamp.sec, 7);
   EXPECT_EQ(pose_guess->header.frame_id, cortex_utils::frames::kOdom);
   EXPECT_EQ(pose_guess->child_frame_id, cortex_utils::frames::kBaseLink);

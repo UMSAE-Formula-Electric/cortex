@@ -27,7 +27,9 @@ public:
       *node_, kOutputTopic, qos::latest())},
     input_subscription_{container.template create_subscription<std_msgs::msg::String>(
       *node_, kInputTopic, qos::latest(),
-      [this](std::shared_ptr<const std_msgs::msg::String> input) { latest_input_ = input->data; })},
+      [this](const std::shared_ptr<const std_msgs::msg::String> & input) {
+        latest_input_ = input->data;
+      })},
     timer_{container.create_timer(*node_, std::chrono::milliseconds{10}, [this]() {
       auto output = std::make_unique<std_msgs::msg::String>();
       output->data = latest_input_ + latest_input_;
@@ -52,7 +54,7 @@ TEST_F(TestContainerTest, DeliversMessagesAndRecordsPublications)
 {
   TestContainer container;
   EchoNode<TestContainer> node{container};
-  const auto output_publisher = container.publisher<std_msgs::msg::String>(kOutputTopic);
+  auto output_publisher = container.publisher<std_msgs::msg::String>(kOutputTopic);
 
   std_msgs::msg::String input;
   input.data = "ab";

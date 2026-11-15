@@ -1,5 +1,5 @@
-#ifndef CORTEX_PERCEPTION__SENSOR_FUSION__INTERNAL__SENSOR_FUSION_NODE_HPP_
-#define CORTEX_PERCEPTION__SENSOR_FUSION__INTERNAL__SENSOR_FUSION_NODE_HPP_
+#ifndef CORTEX_PERCEPTION_SENSOR_FUSION_INTERNAL_SENSOR_FUSION_NODE_HPP
+#define CORTEX_PERCEPTION_SENSOR_FUSION_INTERNAL_SENSOR_FUSION_NODE_HPP
 
 #include <cmath>
 #include <memory>
@@ -47,12 +47,11 @@ public:
       [this](std::shared_ptr<const sensor_msgs::msg::Image> image) {
         latest_image_ = std::move(image);
       })},
-    point_cloud_subscription_{
-      container.template create_subscription<sensor_msgs::msg::PointCloud2>(
-        *node_, cortex_utils::topics::kLidarPoints, cortex_utils::qos::sensor_data(),
-        [this](std::shared_ptr<const sensor_msgs::msg::PointCloud2> point_cloud) {
-          on_point_cloud(*point_cloud);
-        })}
+    point_cloud_subscription_{container.template create_subscription<sensor_msgs::msg::PointCloud2>(
+      *node_, cortex_utils::topics::kLidarPoints, cortex_utils::qos::sensor_data(),
+      [this](const std::shared_ptr<const sensor_msgs::msg::PointCloud2> & point_cloud) {
+        on_point_cloud(*point_cloud);
+      })}
   {
   }
 
@@ -78,10 +77,10 @@ private:
     if (!latest_image_) {
       return nullptr;
     }
-    const double age_seconds =
+    double age_seconds =
       (rclcpp::Time{point_cloud_stamp} - rclcpp::Time{latest_image_->header.stamp}).seconds();
     return std::abs(age_seconds) <= parameters_.max_image_age_seconds ? latest_image_.get()
-                                                                        : nullptr;
+                                                                      : nullptr;
   }
 
   /**
@@ -112,10 +111,9 @@ private:
 
   cortex_utils::PublisherOf<ContainerT, cortex_interfaces::msg::ConeArray> cones_publisher_;
   cortex_utils::SubscriptionOf<ContainerT, sensor_msgs::msg::Image> image_subscription_;
-  cortex_utils::SubscriptionOf<ContainerT, sensor_msgs::msg::PointCloud2>
-    point_cloud_subscription_;
+  cortex_utils::SubscriptionOf<ContainerT, sensor_msgs::msg::PointCloud2> point_cloud_subscription_;
 };
 
 }  // namespace cortex_perception::sensor_fusion::internal
 
-#endif  // CORTEX_PERCEPTION__SENSOR_FUSION__INTERNAL__SENSOR_FUSION_NODE_HPP_
+#endif  // CORTEX_PERCEPTION_SENSOR_FUSION_INTERNAL_SENSOR_FUSION_NODE_HPP

@@ -3,5 +3,6 @@
 
 int main(int argc, char * argv[])
 {
-  return cortex_utils::run_node<cortex_mcu_interface::throttle_control::ThrottleControlNode>(argc, argv);
+  return cortex_utils::run_node<cortex_mcu_interface::throttle_control::ThrottleControlNode>(
+    argc, argv);
 }

@@ -1,5 +1,5 @@
-#ifndef CORTEX_UTILS__TESTING__ROS_TEST_HPP_
-#define CORTEX_UTILS__TESTING__ROS_TEST_HPP_
+#ifndef CORTEX_UTILS_TESTING_ROS_TEST_HPP
+#define CORTEX_UTILS_TESTING_ROS_TEST_HPP
 
 #include "gtest/gtest.h"
 #include "rclcpp/rclcpp.hpp"
@@ -15,14 +15,14 @@ namespace cortex_utils::testing
 class RosTest : public ::testing::Test
 {
 protected:
-  static void SetUpTestSuite()
+  static void SetUpTestSuite()  // NOLINT(readability-identifier-naming): name set by GoogleTest
   {
     if (!rclcpp::ok()) {
       rclcpp::init(0, nullptr);
     }
   }
 
-  static void TearDownTestSuite()
+  static void TearDownTestSuite()  // NOLINT(readability-identifier-naming): name set by GoogleTest
   {
     if (rclcpp::ok()) {
       rclcpp::shutdown();
@@ -31,4 +31,4 @@ protected:
 };
 }  // namespace cortex_utils::testing
 
-#endif  // CORTEX_UTILS__TESTING__ROS_TEST_HPP_
+#endif  // CORTEX_UTILS_TESTING_ROS_TEST_HPP

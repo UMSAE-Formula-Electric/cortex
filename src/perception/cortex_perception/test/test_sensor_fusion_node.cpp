@@ -32,8 +32,7 @@ TEST_F(SensorFusionNodeTest, PublishesOneConeArrayPerPointCloud)
   container_.subscription<sensor_msgs::msg::PointCloud2>(cortex_utils::topics::kLidarPoints)
     ->deliver(point_cloud);
 
-  const auto cones_publisher =
-    container_.publisher<ConeArray>(cortex_utils::topics::kPerceptionCones);
+  auto cones_publisher = container_.publisher<ConeArray>(cortex_utils::topics::kPerceptionCones);
   ASSERT_EQ(cones_publisher->message_count(), 1u);
   EXPECT_EQ(cones_publisher->last_message()->header.stamp, point_cloud.header.stamp);
   EXPECT_EQ(cones_publisher->last_message()->header.frame_id, cortex_utils::frames::kBaseLink);

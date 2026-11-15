@@ -1,5 +1,5 @@
-#ifndef CORTEX_UTILS__QOS_HPP_
-#define CORTEX_UTILS__QOS_HPP_
+#ifndef CORTEX_UTILS_QOS_HPP
+#define CORTEX_UTILS_QOS_HPP
 
 #include "rclcpp/qos.hpp"
 
@@ -37,4 +37,4 @@ inline rclcpp::QoS can_bus()
 }
 }  // namespace cortex_utils::qos
 
-#endif  // CORTEX_UTILS__QOS_HPP_
+#endif  // CORTEX_UTILS_QOS_HPP

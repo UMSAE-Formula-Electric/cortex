@@ -1,5 +1,5 @@
-#ifndef CORTEX_PLANNING__GLOBAL_PATH__INTERNAL__GLOBAL_PATH_NODE_HPP_
-#define CORTEX_PLANNING__GLOBAL_PATH__INTERNAL__GLOBAL_PATH_NODE_HPP_
+#ifndef CORTEX_PLANNING_GLOBAL_PATH_INTERNAL_GLOBAL_PATH_NODE_HPP
+#define CORTEX_PLANNING_GLOBAL_PATH_INTERNAL_GLOBAL_PATH_NODE_HPP
 
 #include <memory>
 #include <utility>
@@ -44,7 +44,7 @@ public:
       *node_, cortex_utils::topics::kPathFinished, cortex_utils::qos::latest())},
     pose_guess_subscription_{container.template create_subscription<nav_msgs::msg::Odometry>(
       *node_, cortex_utils::topics::kSlamPoseGuess, cortex_utils::qos::latest(),
-      [this](std::shared_ptr<const nav_msgs::msg::Odometry> pose_guess) {
+      [this](const std::shared_ptr<const nav_msgs::msg::Odometry> & pose_guess) {
         on_pose_guess(*pose_guess);
       })}
   {
@@ -107,4 +107,4 @@ private:
 
 }  // namespace cortex_planning::global_path::internal
 
-#endif  // CORTEX_PLANNING__GLOBAL_PATH__INTERNAL__GLOBAL_PATH_NODE_HPP_
+#endif  // CORTEX_PLANNING_GLOBAL_PATH_INTERNAL_GLOBAL_PATH_NODE_HPP

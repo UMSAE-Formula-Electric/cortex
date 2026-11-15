@@ -1,5 +1,5 @@
-#ifndef CORTEX_CONTROL__MPC__MPC_NODE_HPP_
-#define CORTEX_CONTROL__MPC__MPC_NODE_HPP_
+#ifndef CORTEX_CONTROL_MPC_MPC_NODE_HPP
+#define CORTEX_CONTROL_MPC_MPC_NODE_HPP
 
 #include <memory>
 
@@ -35,4 +35,4 @@ private:
 
 }  // namespace cortex_control::mpc
 
-#endif  // CORTEX_CONTROL__MPC__MPC_NODE_HPP_
+#endif  // CORTEX_CONTROL_MPC_MPC_NODE_HPP

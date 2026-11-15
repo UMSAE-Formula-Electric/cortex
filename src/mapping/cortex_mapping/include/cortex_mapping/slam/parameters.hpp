@@ -1,5 +1,5 @@
-#ifndef CORTEX_MAPPING__SLAM__PARAMETERS_HPP_
-#define CORTEX_MAPPING__SLAM__PARAMETERS_HPP_
+#ifndef CORTEX_MAPPING_SLAM_PARAMETERS_HPP
+#define CORTEX_MAPPING_SLAM_PARAMETERS_HPP
 
 #include "rclcpp/rclcpp.hpp"
 
@@ -24,4 +24,4 @@ private:
 };
 }  // namespace cortex_mapping::slam
 
-#endif  // CORTEX_MAPPING__SLAM__PARAMETERS_HPP_
+#endif  // CORTEX_MAPPING_SLAM_PARAMETERS_HPP

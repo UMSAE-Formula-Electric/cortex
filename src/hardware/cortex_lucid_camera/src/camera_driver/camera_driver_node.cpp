@@ -1,5 +1,6 @@
 #include "cortex_lucid_camera/camera_driver/camera_driver_node.hpp"
 
+#include "cortex_lucid_camera/camera_driver/arena_device.hpp"
 #include "cortex_lucid_camera/camera_driver/internal/camera_driver_node.hpp"
 
 namespace cortex_lucid_camera::camera_driver
@@ -8,7 +9,8 @@ CameraDriverNode::CameraDriverNode(const rclcpp::NodeOptions & options)
 {
   cortex_utils::Container container;
   implementation_ =
-    std::make_unique<internal::CameraDriverNode<cortex_utils::Container>>(container, options);
+    std::make_unique<internal::CameraDriverNode<cortex_utils::Container, ArenaDevice>>(
+      container, options);
 }
 
 CameraDriverNode::~CameraDriverNode() = default;

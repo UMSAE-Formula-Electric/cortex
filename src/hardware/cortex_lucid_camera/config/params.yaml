@@ -1,0 +1,12 @@
+# Parameters of the camera driver. Loaded by vehicle_bringup's pipeline.launch.py.
+# Driver parameters are read once at startup.
+/lucid_camera_driver:
+  ros__parameters:
+    serial: ""            # quote the serial number so YAML keeps it a string, e.g. "224201234"
+    frame_id: camera
+    pixel_format: rgb8
+    width: 0
+    height: 0
+    exposure_time_us: -1.0
+    gain_db: -1.0
+    frame_rate_hz: 0.0

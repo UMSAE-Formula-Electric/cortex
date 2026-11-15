@@ -1,5 +1,5 @@
-#ifndef CORTEX_UTILS__TOPICS_HPP_
-#define CORTEX_UTILS__TOPICS_HPP_
+#ifndef CORTEX_UTILS_TOPICS_HPP
+#define CORTEX_UTILS_TOPICS_HPP
 
 /**
  * @file
@@ -38,8 +38,9 @@ inline constexpr char kPathLocal[] = "/path/local";        // nav_msgs/Path
 inline constexpr char kPathFinished[] = "/path/finished";  // std_msgs/Bool
 
 // pnc_ws (mpc) into MCU Interface
-inline constexpr char kControlSteer[] = "/control/steer";        // cortex_interfaces/SteeringCommand
-inline constexpr char kControlThrottle[] = "/control/throttle";  // cortex_interfaces/ThrottleCommand
+inline constexpr char kControlSteer[] = "/control/steer";  // cortex_interfaces/SteeringCommand
+inline constexpr char kControlThrottle[] =
+  "/control/throttle";  // cortex_interfaces/ThrottleCommand
 }  // namespace cortex_utils::topics
 
-#endif  // CORTEX_UTILS__TOPICS_HPP_
+#endif  // CORTEX_UTILS_TOPICS_HPP

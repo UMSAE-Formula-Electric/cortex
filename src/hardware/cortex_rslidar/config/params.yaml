@@ -1,0 +1,9 @@
+# Parameters of the LiDAR driver. Loaded by vehicle_bringup's pipeline.launch.py.
+# Driver parameters are read once at startup.
+/rslidar_driver:
+  ros__parameters:
+    msop_port: 6699
+    frame_id: rslidar
+    min_distance_m: 0.2
+    max_distance_m: 200.0
+    use_lidar_clock: false

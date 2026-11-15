@@ -1,5 +1,5 @@
-#ifndef CORTEX_UTILS__TESTING__TEST_CONTAINER_HPP_
-#define CORTEX_UTILS__TESTING__TEST_CONTAINER_HPP_
+#ifndef CORTEX_UTILS_TESTING_TEST_CONTAINER_HPP
+#define CORTEX_UTILS_TESTING_TEST_CONTAINER_HPP
 
 #include <any>
 #include <atomic>
@@ -25,7 +25,7 @@ class TestPublisher
 public:
   void publish(std::unique_ptr<MessageT> message)
   {
-    const std::scoped_lock lock{mutex_};
+    std::scoped_lock lock{mutex_};
     messages_.push_back(std::move(message));
   }
 
@@ -47,20 +47,20 @@ public:
 
   std::size_t message_count() const
   {
-    const std::scoped_lock lock{mutex_};
+    std::scoped_lock lock{mutex_};
     return messages_.size();
   }
 
   /// @return The most recently published message, or nullptr if nothing was published yet.
   std::shared_ptr<const MessageT> last_message() const
   {
-    const std::scoped_lock lock{mutex_};
+    std::scoped_lock lock{mutex_};
     return messages_.empty() ? nullptr : messages_.back();
   }
 
   std::vector<std::shared_ptr<const MessageT>> messages() const
   {
-    const std::scoped_lock lock{mutex_};
+    std::scoped_lock lock{mutex_};
     return messages_;
   }
 
@@ -220,4 +220,4 @@ private:
 
 }  // namespace cortex_utils::testing
 
-#endif  // CORTEX_UTILS__TESTING__TEST_CONTAINER_HPP_
+#endif  // CORTEX_UTILS_TESTING_TEST_CONTAINER_HPP

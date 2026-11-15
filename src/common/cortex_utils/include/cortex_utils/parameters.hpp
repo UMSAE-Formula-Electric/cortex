@@ -1,5 +1,5 @@
-#ifndef CORTEX_UTILS__PARAMETERS_HPP_
-#define CORTEX_UTILS__PARAMETERS_HPP_
+#ifndef CORTEX_UTILS_PARAMETERS_HPP
+#define CORTEX_UTILS_PARAMETERS_HPP
 
 #include <chrono>
 #include <cstdint>
@@ -112,4 +112,4 @@ private:
 
 }  // namespace cortex_utils
 
-#endif  // CORTEX_UTILS__PARAMETERS_HPP_
+#endif  // CORTEX_UTILS_PARAMETERS_HPP

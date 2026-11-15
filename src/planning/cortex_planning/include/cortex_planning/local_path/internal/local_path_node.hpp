@@ -1,5 +1,5 @@
-#ifndef CORTEX_PLANNING__LOCAL_PATH__INTERNAL__LOCAL_PATH_NODE_HPP_
-#define CORTEX_PLANNING__LOCAL_PATH__INTERNAL__LOCAL_PATH_NODE_HPP_
+#ifndef CORTEX_PLANNING_LOCAL_PATH_INTERNAL_LOCAL_PATH_NODE_HPP
+#define CORTEX_PLANNING_LOCAL_PATH_INTERNAL_LOCAL_PATH_NODE_HPP
 
 #include <memory>
 #include <utility>
@@ -42,7 +42,7 @@ public:
     local_map_subscription_{
       container.template create_subscription<cortex_interfaces::msg::ConeArray>(
         *node_, cortex_utils::topics::kSlamMapLocal, cortex_utils::qos::latest(),
-        [this](std::shared_ptr<const cortex_interfaces::msg::ConeArray> local_map) {
+        [this](const std::shared_ptr<const cortex_interfaces::msg::ConeArray> & local_map) {
           on_local_map(*local_map);
         })},
     state_subscription_{container.template create_subscription<nav_msgs::msg::Odometry>(
@@ -102,4 +102,4 @@ private:
 
 }  // namespace cortex_planning::local_path::internal
 
-#endif  // CORTEX_PLANNING__LOCAL_PATH__INTERNAL__LOCAL_PATH_NODE_HPP_
+#endif  // CORTEX_PLANNING_LOCAL_PATH_INTERNAL_LOCAL_PATH_NODE_HPP

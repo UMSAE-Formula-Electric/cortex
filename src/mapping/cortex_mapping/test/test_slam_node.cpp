@@ -43,19 +43,19 @@ TEST_F(SlamNodeTest, PublishesStateAndBothMapsPerConeObservation)
   container_.subscription<ConeArray>(cortex_utils::topics::kPerceptionCones)
     ->deliver(observed_cones);
 
-  const auto state =
+  auto state =
     container_.publisher<nav_msgs::msg::Odometry>(cortex_utils::topics::kSlamState)->last_message();
   ASSERT_NE(state, nullptr);
   EXPECT_EQ(state->header.frame_id, cortex_utils::frames::kMap);
   EXPECT_EQ(state->child_frame_id, cortex_utils::frames::kBaseLink);
   EXPECT_EQ(state->header.stamp.sec, 3);
 
-  const auto global_map =
+  auto global_map =
     container_.publisher<ConeArray>(cortex_utils::topics::kSlamMapGlobal)->last_message();
   ASSERT_NE(global_map, nullptr);
   EXPECT_EQ(global_map->header.frame_id, cortex_utils::frames::kMap);
 
-  const auto local_map =
+  auto local_map =
     container_.publisher<ConeArray>(cortex_utils::topics::kSlamMapLocal)->last_message();
   ASSERT_NE(local_map, nullptr);
   EXPECT_EQ(local_map->header.frame_id, cortex_utils::frames::kBaseLink);

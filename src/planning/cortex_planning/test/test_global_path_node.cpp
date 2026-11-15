@@ -28,13 +28,13 @@ TEST_F(GlobalPathNodeTest, PublishesPathAndFinishedFlagPerPoseGuess)
   container_.subscription<nav_msgs::msg::Odometry>(cortex_utils::topics::kSlamPoseGuess)
     ->deliver(pose_guess);
 
-  const auto global_path =
+  auto global_path =
     container_.publisher<nav_msgs::msg::Path>(cortex_utils::topics::kPathGlobal)->last_message();
   ASSERT_NE(global_path, nullptr);
   EXPECT_EQ(global_path->header.frame_id, cortex_utils::frames::kMap);
   EXPECT_EQ(global_path->header.stamp.sec, 21);
 
-  const auto path_finished =
+  auto path_finished =
     container_.publisher<std_msgs::msg::Bool>(cortex_utils::topics::kPathFinished)->last_message();
   ASSERT_NE(path_finished, nullptr);
   EXPECT_FALSE(path_finished->data);

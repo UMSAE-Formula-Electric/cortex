@@ -1,0 +1,7 @@
+# Parameters owned by the controls section. Loaded by vehicle_bringup's pipeline.launch.py.
+/mpc:
+  ros__parameters:
+    control_rate_hz: 50.0
+    horizon_steps: 20
+    target_speed_mps: 3.0
+    max_steering_angle_rad: 0.4

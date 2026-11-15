@@ -3,5 +3,6 @@
 
 int main(int argc, char * argv[])
 {
-  return cortex_utils::run_node<cortex_mapping::initial_pose_guess::InitialPoseGuessNode>(argc, argv);
+  return cortex_utils::run_node<cortex_mapping::initial_pose_guess::InitialPoseGuessNode>(
+    argc, argv);
 }

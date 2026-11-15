@@ -1,5 +1,5 @@
-#ifndef CORTEX_MAPPING__INITIAL_POSE_GUESS__INTERNAL__INITIAL_POSE_GUESS_NODE_HPP_
-#define CORTEX_MAPPING__INITIAL_POSE_GUESS__INTERNAL__INITIAL_POSE_GUESS_NODE_HPP_
+#ifndef CORTEX_MAPPING_INITIAL_POSE_GUESS_INTERNAL_INITIAL_POSE_GUESS_NODE_HPP
+#define CORTEX_MAPPING_INITIAL_POSE_GUESS_INTERNAL_INITIAL_POSE_GUESS_NODE_HPP
 
 #include <memory>
 #include <utility>
@@ -54,7 +54,7 @@ public:
     wheel_speeds_subscription_{
       container.template create_subscription<cortex_interfaces::msg::WheelSpeeds>(
         *node_, cortex_utils::topics::kOdometryWss, cortex_utils::qos::stream(),
-        [this](std::shared_ptr<const cortex_interfaces::msg::WheelSpeeds> wheel_speeds) {
+        [this](const std::shared_ptr<const cortex_interfaces::msg::WheelSpeeds> & wheel_speeds) {
           on_wheel_speeds(*wheel_speeds);
         })},
     global_map_subscription_{
@@ -92,9 +92,9 @@ private:
   /// @return Forward speed of the car [m/s], taken as the mean of the four wheels.
   double ground_speed(const cortex_interfaces::msg::WheelSpeeds & wheel_speeds) const
   {
-    const double mean_wheel_speed = 0.25 * (static_cast<double>(wheel_speeds.front_left) +
-                                            wheel_speeds.front_right + wheel_speeds.rear_left +
-                                            wheel_speeds.rear_right);
+    double mean_wheel_speed =
+      0.25 * (static_cast<double>(wheel_speeds.front_left) + wheel_speeds.front_right +
+              wheel_speeds.rear_left + wheel_speeds.rear_right);
     return mean_wheel_speed * parameters_.wheel_radius_m;
   }
 
@@ -109,9 +109,7 @@ private:
    *
    * @param pose_guess  In: header and twist. Out: pose.pose and both covariances.
    */
-  void estimate_pose([[maybe_unused]] nav_msgs::msg::Odometry & pose_guess) const
-  {
-  }
+  void estimate_pose([[maybe_unused]] nav_msgs::msg::Odometry & pose_guess) const {}
 
   std::shared_ptr<rclcpp::Node> node_;
   Parameters parameters_;
@@ -133,4 +131,4 @@ private:
 
 }  // namespace cortex_mapping::initial_pose_guess::internal
 
-#endif  // CORTEX_MAPPING__INITIAL_POSE_GUESS__INTERNAL__INITIAL_POSE_GUESS_NODE_HPP_
+#endif  // CORTEX_MAPPING_INITIAL_POSE_GUESS_INTERNAL_INITIAL_POSE_GUESS_NODE_HPP

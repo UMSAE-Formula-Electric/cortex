@@ -25,11 +25,10 @@ TEST_F(LocalPathNodeTest, PublishesOnePathPerLocalMapInTheSameFrame)
   cortex_interfaces::msg::ConeArray local_map;
   local_map.header.stamp.sec = 9;
   local_map.header.frame_id = cortex_utils::frames::kBaseLink;
-  container_
-    .subscription<cortex_interfaces::msg::ConeArray>(cortex_utils::topics::kSlamMapLocal)
+  container_.subscription<cortex_interfaces::msg::ConeArray>(cortex_utils::topics::kSlamMapLocal)
     ->deliver(local_map);
 
-  const auto local_path_publisher =
+  auto local_path_publisher =
     container_.publisher<nav_msgs::msg::Path>(cortex_utils::topics::kPathLocal);
   ASSERT_EQ(local_path_publisher->message_count(), 1u);
   EXPECT_EQ(local_path_publisher->last_message()->header, local_map.header);

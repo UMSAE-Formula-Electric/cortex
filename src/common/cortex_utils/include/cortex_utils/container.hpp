@@ -1,5 +1,5 @@
-#ifndef CORTEX_UTILS__CONTAINER_HPP_
-#define CORTEX_UTILS__CONTAINER_HPP_
+#ifndef CORTEX_UTILS_CONTAINER_HPP
+#define CORTEX_UTILS_CONTAINER_HPP
 
 #include <chrono>
 #include <memory>
@@ -82,4 +82,4 @@ using TimerOf = typename ContainerT::Timer;
 
 }  // namespace cortex_utils
 
-#endif  // CORTEX_UTILS__CONTAINER_HPP_
+#endif  // CORTEX_UTILS_CONTAINER_HPP
