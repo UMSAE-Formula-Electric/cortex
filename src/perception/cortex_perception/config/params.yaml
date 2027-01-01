@@ -4,3 +4,4 @@
     max_image_age_seconds: 0.05
     max_detection_range_m: 25.0
     min_color_confidence: 0.5
+    min_ground_z: -0.5

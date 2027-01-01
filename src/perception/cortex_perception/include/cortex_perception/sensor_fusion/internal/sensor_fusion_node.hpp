@@ -2,6 +2,7 @@
 #define CORTEX_PERCEPTION_SENSOR_FUSION_INTERNAL_SENSOR_FUSION_NODE_HPP
 
 #include <cmath>
+#include <cstddef>
 #include <memory>
 #include <utility>
 #include <vector>
@@ -17,6 +18,7 @@
 #include "rclcpp/rclcpp.hpp"
 #include "sensor_msgs/msg/image.hpp"
 #include "sensor_msgs/msg/point_cloud2.hpp"
+#include "sensor_msgs/point_cloud2_iterator.hpp"
 
 namespace cortex_perception::sensor_fusion::internal
 {
@@ -32,6 +34,43 @@ namespace cortex_perception::sensor_fusion::internal
  *
  * @tparam ContainerT  cortex_utils::Container on the car, TestContainer in unit tests.
  */
+
+struct Point
+{
+  float x;
+  float y;
+  float z;
+  float intensity;
+};
+
+inline std::vector<Point> read_points(const sensor_msgs::msg::PointCloud2 & cloud)
+{
+  if (cloud.data.empty()) {
+    return {};
+  }
+
+  sensor_msgs::PointCloud2ConstIterator<float> iter_x(cloud, "x");
+  sensor_msgs::PointCloud2ConstIterator<float> iter_y(cloud, "y");
+  sensor_msgs::PointCloud2ConstIterator<float> iter_z(cloud, "z");
+  sensor_msgs::PointCloud2ConstIterator<float> iter_intensity(cloud, "intensity");
+
+  std::vector<Point> points;
+  points.reserve(static_cast<std::size_t>(cloud.width) * cloud.height);
+
+  for (; iter_x != iter_x.end(); ++iter_x, ++iter_y, ++iter_z, ++iter_intensity) {
+    const float x = *iter_x;
+    const float y = *iter_y;
+    const float z = *iter_z;
+    const float intensity = *iter_intensity;
+
+    if (!std::isfinite(x) || !std::isfinite(y) || !std::isfinite(z) || !std::isfinite(intensity)) {
+      continue;
+    }
+    points.push_back({x, y, z, intensity});
+  }
+  return points;
+}
+
 template <class ContainerT>
 class SensorFusionNode
 {
@@ -100,6 +139,20 @@ private:
     [[maybe_unused]] const sensor_msgs::msg::PointCloud2 & point_cloud,
     [[maybe_unused]] const sensor_msgs::msg::Image * image) const
   {
+    // Ground plane removal
+    const std::vector<Point> all_points = read_points(point_cloud);
+
+    std::vector<Point> non_ground_points;
+    non_ground_points.reserve(all_points.size());
+
+    for (const Point & p : all_points) {
+      if (p.z >= parameters_.min_ground_z) {
+        non_ground_points.push_back(p);
+      }
+    }
+
+    //TODO 2.
+
     return {};
   }
 

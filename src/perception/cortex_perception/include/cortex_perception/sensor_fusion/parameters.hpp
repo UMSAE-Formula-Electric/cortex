@@ -17,6 +17,7 @@ public:
   double max_image_age_seconds{};
   double max_detection_range_m{};
   double min_color_confidence{};
+  double min_ground_z{};  // will be in meters
 
 private:
   void declare_parameters();
