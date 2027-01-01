@@ -9,6 +9,7 @@
 
 #include "cortex_interfaces/msg/cone.hpp"
 #include "cortex_interfaces/msg/cone_array.hpp"
+#include "cortex_perception/sensor_fusion/clustering.hpp"
 #include "cortex_perception/sensor_fusion/parameters.hpp"
 #include "cortex_utils/container.hpp"
 #include "cortex_utils/frames.hpp"
@@ -19,7 +20,6 @@
 #include "sensor_msgs/msg/image.hpp"
 #include "sensor_msgs/msg/point_cloud2.hpp"
 #include "sensor_msgs/point_cloud2_iterator.hpp"
-
 namespace cortex_perception::sensor_fusion::internal
 {
 /**
@@ -34,14 +34,6 @@ namespace cortex_perception::sensor_fusion::internal
  *
  * @tparam ContainerT  cortex_utils::Container on the car, TestContainer in unit tests.
  */
-
-struct Point
-{
-  float x;
-  float y;
-  float z;
-  float intensity;
-};
 
 inline std::vector<Point> read_points(const sensor_msgs::msg::PointCloud2 & cloud)
 {

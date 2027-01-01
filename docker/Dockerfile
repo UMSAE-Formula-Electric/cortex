@@ -16,6 +16,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ros-humble-can-msgs \
     ros-humble-foxglove-bridge \
     ros-humble-ros2-socketcan \
+    libpcl-dev \
   && rm -rf /var/lib/apt/lists/* \
   && ln -s /usr/bin/clang-tidy-15 /usr/local/bin/clang-tidy \
   && ln -s /usr/bin/clangd-15 /usr/local/bin/clangd
