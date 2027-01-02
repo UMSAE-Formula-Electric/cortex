@@ -1,4 +1,4 @@
-# One traffic cone. The coordinate frame is given by the header of the enclosing ConeArray.
+# One traffic cone. The coordinate frame is given by the header of the enclosing ConeArray
 
 uint8 COLOR_UNKNOWN=0
 uint8 COLOR_BLUE=1          # left track boundary
