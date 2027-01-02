@@ -131,19 +131,6 @@ private:
     [[maybe_unused]] const sensor_msgs::msg::PointCloud2 & point_cloud,
     [[maybe_unused]] const sensor_msgs::msg::Image * image) const
   {
-    // Ground plane removal
-    const std::vector<Point> all_points = read_points(point_cloud);
-
-    std::vector<Point> non_ground_points;
-    non_ground_points.reserve(all_points.size());
-
-    for (const Point & p : all_points) {
-      if (p.z >= parameters_.min_ground_z) {
-        non_ground_points.push_back(p);
-      }
-    }
-
-    //TODO 2.
 
     return {};
   }

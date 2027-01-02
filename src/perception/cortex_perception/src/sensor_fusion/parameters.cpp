@@ -10,7 +10,6 @@ constexpr char kMaxImageAgeSecondsName[] = "max_image_age_seconds";
 constexpr char kMaxDetectionRangeName[] = "max_detection_range_m";
 constexpr char kMinColorConfidenceName[] = "min_color_confidence";
 constexpr char kMinGroundZName[] = "min_ground_z";
-}  // namespace
 
 Parameters::Parameters(rclcpp::Node & node) : node_{node}
 {

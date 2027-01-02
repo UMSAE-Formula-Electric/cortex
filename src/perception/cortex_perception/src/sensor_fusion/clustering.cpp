@@ -11,7 +11,7 @@
 
 namespace cortex_perception::sensor_fusion
 {
-//range filter function - finds max value for range and filters out poins above max range
+//range filter function - finds max value for range and filters out points above max range
 std::vector<Point> filter_by_range(const std::vector<Point> & points, double max_range_m)
 {
   std::vector<Point> in_range;
