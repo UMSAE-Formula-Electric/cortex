@@ -65,8 +65,8 @@ std::vector<Cluster> cluster_points(
   for (const auto & indices : cluster_indices) {
     Cluster cluster;
     cluster.reserve(indices.indices.size());
-    for (const auto index : indices.indices) {
-      cluster.push_back(points[index]);
+    for (const auto kIndex : indices.indices) {
+      cluster.push_back(points[kIndex]);
     }
     clusters.push_back(cluster);
   }
