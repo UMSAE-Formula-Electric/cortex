@@ -50,15 +50,17 @@ inline std::vector<Point> read_points(const sensor_msgs::msg::PointCloud2 & clou
   points.reserve(static_cast<std::size_t>(cloud.width) * cloud.height);
 
   for (; iter_x != iter_x.end(); ++iter_x, ++iter_y, ++iter_z, ++iter_intensity) {
-    const float x = *iter_x;
-    const float y = *iter_y;
-    const float z = *iter_z;
-    const float intensity = *iter_intensity;
+    const float kX = *iter_x;
+    const float kY = *iter_y;
+    const float kZ = *iter_z;
+    const float kIntensity = *iter_intensity;
 
-    if (!std::isfinite(x) || !std::isfinite(y) || !std::isfinite(z) || !std::isfinite(intensity)) {
+    if (
+      !std::isfinite(kX) || !std::isfinite(kY) || !std::isfinite(kZ) ||
+      !std::isfinite(kIntensity)) {
       continue;
     }
-    points.push_back({x, y, z, intensity});
+    points.push_back({kX, kY, kZ, kIntensity});
   }
   return points;
 }
@@ -132,12 +134,12 @@ private:
     [[maybe_unused]] const sensor_msgs::msg::Image * image) const
   {
     // Ground plane removal
-    const std::vector<Point> all_points = read_points(point_cloud);
+    const std::vector<Point> kAllPoints = read_points(point_cloud);
 
     std::vector<Point> non_ground_points;
-    non_ground_points.reserve(all_points.size());
+    non_ground_points.reserve(kAllPoints.size());
 
-    for (const Point & p : all_points) {
+    for (const Point & p : kAllPoints) {
       if (p.z >= parameters_.min_ground_z) {
         non_ground_points.push_back(p);
       }
